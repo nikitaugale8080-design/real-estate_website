@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>MLA Real Estate | Luxury Properties & Investments</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f8fafc;
+      color: #1a2634;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #e67e22; border-radius: 10px; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Responsive Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2c5282, #e67e22);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      background: none;
+      color: #e67e22;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2d3748;
+      transition: 0.2s;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+    }
+    .nav-links a:hover { color: #e67e22; }
+
+    /* Fullscreen Hero - Responsive */
+    .hero {
+      height: 85vh;
+      min-height: 500px;
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('https://images.pexels.com/photos/323772/pexels-photo-323772.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      background-attachment: scroll;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 1rem;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 0.8rem;
+    }
+    .hero-content p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: #e67e22;
+      color: white;
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 50px;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .hero-btn:hover {
+      background: #c0392b;
+      transform: translateY(-3px);
+    }
+
+    /* Search Box - Fully Responsive */
+    .search-section {
+      background: white;
+      padding: 1.5rem;
+      margin: -2rem 1rem 2rem 1rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 10;
+    }
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+    .search-form input, .search-form select {
+      padding: 0.8rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      min-width: 160px;
+      flex: 1 1 auto;
+      background: #f9fafb;
+    }
+    .search-btn {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #1e2a3a;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #e67e22;
+      margin: 0.6rem auto 0;
+      border-radius: 3px;
+    }
+
+    /* Properties Grid - Responsive Cards */
+    .properties {
+      padding: 3rem 1rem;
+      background: #f8fafc;
+    }
+    .property-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .property-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    .property-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+    }
+    .property-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+    .property-content {
+      padding: 1.2rem;
+    }
+    .property-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .property-location {
+      color: #e67e22;
+      font-size: 0.8rem;
+      margin: 0.3rem 0;
+    }
+    .property-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #2c5282;
+      margin: 0.5rem 0;
+    }
+    .property-features {
+      display: flex;
+      gap: 1rem;
+      margin: 0.6rem 0;
+      font-size: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .property-btn {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid #e67e22;
+      color: #e67e22;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .property-btn:hover {
+      background: #e67e22;
+      color: white;
+    }
+
+    /* Services - Responsive */
+    .services {
+      padding: 3rem 1rem;
+      background: white;
+    }
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .service-item {
+      text-align: center;
+      width: 160px;
+      padding: 1.2rem;
+      background: #fef9f0;
+      border-radius: 20px;
+    }
+    .service-item i {
+      font-size: 2.2rem;
+      color: #e67e22;
+      margin-bottom: 0.8rem;
+    }
+    .service-item h4 { font-size: 1rem; margin-bottom: 0.3rem; }
+    .service-item p { font-size: 0.7rem; }
+
+    /* About - Responsive */
+    .about {
+      background: #f1f5f9;
+      padding: 3rem 1rem;
+    }
+    .about-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    .about-img {
+      flex: 1;
+      min-width: 250px;
+      height: 280px;
+      background: url('https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800');
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+      font-size: 0.9rem;
+    }
+
+    /* Gallery - Responsive */
+    .gallery {
+      padding: 3rem 1rem;
+      background: white;
+    }
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .gallery-item {
+      width: calc(50% - 0.5rem);
+      max-width: 280px;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+    @media (min-width: 768px) {
+      .gallery-item { width: 300px; height: 240px; }
+    }
+
+    /* Contact - Responsive */
+    .contact {
+      padding: 3rem 1rem;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+    }
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+    .contact-info {
+      flex: 1;
+      background: #1e2a3a;
+      color: white;
+      padding: 1.8rem;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      margin: 0.8rem 0;
+      font-size: 0.85rem;
+    }
+    .contact-form {
+      flex: 1.2;
+      padding: 1.8rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+    }
+    .contact-btn {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      width: 100%;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Footer - Responsive */
+    footer {
+      background: #0f1a24;
+      color: #a0b3c4;
+      padding: 2rem 1.5rem 1.5rem;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer-section h4 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+      color: #e67e22;
+    }
+    .footer-section p { font-size: 0.75rem; margin: 0.3rem 0; }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #2d3e50;
+      font-size: 0.7rem;
+    }
+
+    /* Desktop Enhancements */
+    @media (min-width: 1024px) {
+      .hero-content h1 { font-size: 4rem; }
+      .hero-content p { font-size: 1.2rem; }
+      .section-title { font-size: 2.5rem; }
+      .property-card { max-width: 380px; }
+      .service-item { width: 220px; padding: 1.8rem; }
+      .service-item i { font-size: 3rem; }
+      .about-img { height: 400px; }
+    }
+
+    @media (max-width: 480px) {
+      .navbar { flex-direction: column; gap: 0.8rem; text-align: center; }
+      .nav-links { justify-content: center; gap: 1rem; }
+      .hero-content h1 { font-size: 2rem; }
+      .search-section { margin: -1.5rem 0.8rem 1.5rem 0.8rem; }
+      .property-features { gap: 0.8rem; }
+      .contact-info, .contact-form { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">MLA <span>REALTY</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#properties">PROPERTIES</a></li>
+    <li><a href="#services">SERVICES</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#gallery">GALLERY</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>MLA REAL ESTATE</h1>
+      <p>Discover luxury living & premium investments — Your dream home awaits.</p>
+      <a href="#properties" class="hero-btn">EXPLORE PROPERTIES <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <form class="search-form" id="searchForm">
+      <input type="text" placeholder="📍 Location (Mumbai, Delhi, Pune)" id="searchLocation">
+      <select id="propertyType">
+        <option value="">🏠 Property Type</option>
+        <option>Apartment</option><option>Villa</option>
+        <option>Commercial</option><option>Land</option>
+      </select>
+      <select id="budget">
+        <option value="">💰 Budget Range</option>
+        <option>Below ₹50 Lakh</option><option>₹50 Lakh - ₹1 Cr</option>
+        <option>₹1 Cr - ₹3 Cr</option><option>₹3 Cr+</option>
+      </select>
+      <button type="button" class="search-btn" id="searchBtn"><i class="fas fa-search"></i> SEARCH</button>
+    </form>
+  </div>
+
+  <!-- Featured Properties -->
+  <section id="properties" class="properties">
+    <div class="container">
+      <h2 class="section-title">Featured Properties</h2>
+      <div class="property-grid">
+        <div class="property-card">
+          <div class="property-img" style="background-image: url('https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+          <div class="property-content">
+            <h3>Luxury Apartment</h3>
+            <div class="property-location"><i class="fas fa-map-marker-alt"></i> Andheri West, Mumbai</div>
+            <div class="property-price">₹1.85 Cr</div>
+            <div class="property-features"><span><i class="fas fa-bed"></i> 3 BHK</span><span><i class="fas fa-bath"></i> 3 Bath</span><span><i class="fas fa-ruler-combined"></i> 1450 sqft</span></div>
+            <a href="#contact" class="property-btn">Inquire Now</a>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img" style="background-image: url('https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+          <div class="property-content">
+            <h3>Premium Villa</h3>
+            <div class="property-location"><i class="fas fa-map-marker-alt"></i> Juhu, Mumbai</div>
+            <div class="property-price">₹4.5 Cr</div>
+            <div class="property-features"><span><i class="fas fa-bed"></i> 5 BHK</span><span><i class="fas fa-bath"></i> 5 Bath</span><span><i class="fas fa-ruler-combined"></i> 3200 sqft</span></div>
+            <a href="#contact" class="property-btn">Inquire Now</a>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img" style="background-image: url('https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+          <div class="property-content">
+            <h3>Commercial Office</h3>
+            <div class="property-location"><i class="fas fa-map-marker-alt"></i> BKC, Mumbai</div>
+            <div class="property-price">₹6.2 Cr</div>
+            <div class="property-features"><span><i class="fas fa-building"></i> 2500 sqft</span><span><i class="fas fa-parking"></i> Parking</span></div>
+            <a href="#contact" class="property-btn">Inquire Now</a>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img" style="background-image: url('https://images.pexels.com/photos/2339009/pexels-photo-2339009.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+          <div class="property-content">
+            <h3>Studio Apartment</h3>
+            <div class="property-location"><i class="fas fa-map-marker-alt"></i> Powai, Mumbai</div>
+            <div class="property-price">₹75 Lakh</div>
+            <div class="property-features"><span><i class="fas fa-bed"></i> 1 BHK</span><span><i class="fas fa-bath"></i> 1 Bath</span><span><i class="fas fa-ruler-combined"></i> 650 sqft</span></div>
+            <a href="#contact" class="property-btn">Inquire Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">Our Premium Services</h2>
+      <div class="services-grid">
+        <div class="service-item"><i class="fas fa-home"></i><h4>Property Sales</h4><p>Buy & sell residential</p></div>
+        <div class="service-item"><i class="fas fa-chart-line"></i><h4>Investment Advisory</h4><p>Expert guidance</p></div>
+        <div class="service-item"><i class="fas fa-key"></i><h4>Rental Services</h4><p>Lease management</p></div>
+        <div class="service-item"><i class="fas fa-handshake"></i><h4>Legal Assistance</h4><p>Documentation support</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="container about-wrapper">
+      <div class="about-img"></div>
+      <div class="about-text">
+        <h3>About MLA Real Estate</h3>
+        <p>With over 18 years of excellence, MLA Real Estate has become a trusted name in the Indian real estate market. We have successfully helped over 5,000+ families find their dream homes.</p>
+        <p>Our team provides end-to-end support — from property search to legal documentation, loan assistance, and post-sales service. Transparency and trust are our core values.</p>
+        <p><strong>✦ 5000+ Happy Clients</strong> &nbsp; <strong>✦ 98% Satisfaction</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <h2 class="section-title">Property Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/2339009/pexels-photo-2339009.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/1796722/pexels-photo-1796722.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+          <p><i class="fas fa-map-marker-alt"></i> MLA House, Andheri East, Mumbai</p>
+          <p><i class="fas fa-phone"></i> +91 22 4567 8901</p>
+          <p><i class="fas fa-envelope"></i> info@mlarealestate.com</p>
+          <hr style="margin: 1rem 0; border-color: #e67e22;">
+          <p><i class="fas fa-clock"></i> Mon-Sat: 10am – 7pm</p>
+          <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 98765 43210</p>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group"><input type="text" id="fullName" placeholder="Full Name *" required></div>
+            <div class="form-group"><input type="email" id="emailId" placeholder="Email Address *" required></div>
+            <div class="form-group"><input type="tel" id="phoneNum" placeholder="Phone Number *" required></div>
+            <div class="form-group">
+              <select id="inquiryType">
+                <option>Buy Property</option><option>Sell Property</option>
+                <option>Rent Property</option><option>Investment Advice</option>
+              </select>
+            </div>
+            <div class="form-group"><textarea rows="2" placeholder="Your Message" id="message"></textarea></div>
+            <button type="button" id="submitContact" class="contact-btn">Send Message</button>
+            <p id="contactFeedback" style="margin-top: 0.8rem; font-size: 0.75rem; text-align: center;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section"><h4>MLA REALTY</h4><p>Your Trusted Partner Since 2007</p></div>
+    <div class="footer-section"><h4>Quick Links</h4><p><a href="#properties" style="color:#a0b3c4;">Properties</a></p><p><a href="#services" style="color:#a0b3c4;">Services</a></p></div>
+    <div class="footer-section"><h4>Contact</h4><p><i class="fas fa-phone"></i> +91 22 4567 8901</p><p><i class="fas fa-envelope"></i> info@mlarealestate.com</p></div>
+    <div class="footer-section"><h4>Follow Us</h4><p><i class="fab fa-instagram"></i> @mla_realestate</p><p><i class="fab fa-facebook"></i> MLA Real Estate</p></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 MLA Real Estate. All rights reserved. | Find Your Dream Home</p></div>
+</footer>
+
+<script>
+  (function() {
+    const submitBtn = document.getElementById('submitContact');
+    const feedbackSpan = document.getElementById('contactFeedback');
+    
+    function showMessage(text, isError = false) {
+      if(feedbackSpan) {
+        feedbackSpan.innerHTML = text;
+        feedbackSpan.style.color = isError ? '#e53e3e' : '#38a169';
+        setTimeout(() => { if(feedbackSpan) feedbackSpan.innerHTML = ''; }, 4000);
+      }
+    }
+    
+    function validateContact() {
+      const name = document.getElementById('fullName')?.value.trim();
+      const email = document.getElementById('emailId')?.value.trim();
+      const phone = document.getElementById('phoneNum')?.value.trim();
+      if(!name) { showMessage("Please enter your full name", true); return false; }
+      if(!email || !email.includes('@')) { showMessage("Valid email required", true); return false; }
+      if(!phone || phone.length < 10) { showMessage("Valid phone number required", true); return false; }
+      return true;
+    }
+    
+    if(submitBtn) {
+      submitBtn.addEventListener('click', function() {
+        if(validateContact()) {
+          const nameVal = document.getElementById('fullName')?.value.trim();
+          showMessage(`✨ Thank you ${nameVal}! Our expert will contact you within 24 hours. ✨`, false);
+          const form = document.getElementById('contactForm');
+          if(form) form.reset();
+        }
+      });
+    }
+    
+    const searchButton = document.getElementById('searchBtn');
+    if(searchButton) {
+      searchButton.addEventListener('click', function() {
+        const location = document.getElementById('searchLocation')?.value;
+        const propertyType = document.getElementById('propertyType')?.value;
+        alert(`🔍 Searching properties in ${location || "all locations"} for ${propertyType || "all types"}.\nContact us for personalized assistance!`);
+      });
+    }
+    
+    const allLinks = document.querySelectorAll('.nav-links a, .hero-btn, .property-btn');
+    allLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if(hash && hash.startsWith('#') && hash !== '#') {
+          const target = document.querySelector(hash);
+          if(target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
